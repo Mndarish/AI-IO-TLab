@@ -14,7 +14,7 @@ Needs a GPU runtime (T4 is enough). Optional: add a Colab secret `WANDB_API_KEY`
 The notebook pre-trains on EuRoC for 25 epochs, fine-tunes from the epoch-24 checkpoint on each split, and prints the horizon tables. Seeds are not fixed, so numbers will be close to, but not identical with, the reported ones.
 
 ## How the repo works
-This repo is an **overlay**, not a fork. It holds only the new files. The notebook clones the base code at run time from [`souvik0306/Air-IO`](https://github.com/souvik0306/Air-IO) (branch `adaptive_loss_function`: adaptive loss, GMM sampling, datasets, EKF), copies this repo on top, and applies four small patches (`colab/apply_patches.py`): resume off-by-one fix in both training scripts, checkpoint flush to Drive, and a plot-legend label.
+This repo is an **overlay**, not a fork. It holds only the new files. The notebook clones the base code at run time from [`souvik0306/Air-IO`](https://github.com/souvik0306/Air-IO) (branch `adaptive_loss_function`, pinned to commit `f1b4902`, the one used for all reported runs: adaptive loss, GMM sampling, datasets, EKF), copies this repo on top, and applies four small patches (`colab/apply_patches.py`): resume off-by-one fix in both training scripts, checkpoint flush to Drive, and a plot-legend label.
 
 | Path | What |
 |---|---|
@@ -24,6 +24,14 @@ This repo is an **overlay**, not a fork. It holds only the new files. The notebo
 | `setup_aiio.sh`, `setup_october_data.sh`, `aiio_*.pbs`, `submit_aiio.sh`, `submit_experiments.sh` | setup and the NUS Vanda (PBS + apptainer) pipeline |
 | `colab/` | `AIIO_run_all.ipynb`, `apply_patches.py`, shims that let the Vanda scripts run on Colab |
 | `docs/` | Vanda guides |
+| `airio_finetune_exp.pbs`, `submit_experiments.sh`, `make_experiment_configs.py`, `configs/TLab`, `configs/datasets/TLab` | AirIO data-scaling experiments (see below) |
+
+## AirIO data-scaling experiments
+The same repo also holds the AirIO fine-tuning pipeline for the three splits (adaptive loss, GMM sampling, EuRoC AirIO checkpoint). The AI-IO configs are generated from these AirIO configs, so both live here. `experiments_manifest.csv` lists every flight per split; `make_experiment_configs.py` regenerates the configs. To run on Vanda:
+```bash
+qsub -v AIRIO_EXP=exp0_july_only airio_finetune_exp.pbs   # or: bash submit_experiments.sh for all three
+```
+Full steps: [`docs/Vanda_Oct_Experiments.md`](docs/Vanda_Oct_Experiments.md). AI-IO on Vanda: [`docs/VANDA_AIIO_GUIDE.md`](docs/VANDA_AIIO_GUIDE.md).
 
 ## Not included
 Raw T-Lab data, EuRoC, checkpoints, W&B logs and result CSVs. The setup scripts download the data.

@@ -89,7 +89,7 @@ train:
     os.makedirs("configs/AIIO", exist_ok=True)
     os.makedirs("configs/datasets/AIIO", exist_ok=True)
     found = sorted(glob.glob("configs/TLab/finetune_motion_body_exp*.conf"))
-    assert found, "no configs/TLab/finetune_motion_body_exp*.conf found (unzip oct_experiments first)"
+    assert found, "no configs/TLab/finetune_motion_body_exp*.conf found (copy the AI-IO-TLab files into the repo first)"
     for path in found:
         exp = os.path.basename(path)[len("finetune_motion_body_"):-len(".conf")]
         ds_src = f"configs/datasets/TLab/tlab_body_{exp}.conf"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-time AI-IO setup. Run on the LOGIN node (needs internet; compute jobs should not download).
-#   cd ~/Air-IO && unzip -o aiio_vanda.zip && chmod +x *.sh && ./setup_aiio.sh
+#   cd ~/Air-IO && rsync -a --exclude .git --exclude colab --exclude docs ~/AI-IO-TLab/ ./ && chmod +x *.sh && ./setup_aiio.sh
 set -euo pipefail
 cd "${AIRIO_REPO_DIR:-$HOME/Air-IO}"
 module load apptainer/1.4.1
@@ -10,7 +10,7 @@ echo "== 1. code"
 echo "branch: $(git branch --show-current 2>/dev/null || echo '?')   commit: $(git log --oneline -1 2>/dev/null || echo '?')"
 grep -q "normalized_squared_velocity" model/losses.py || { echo "ERROR: not on the adaptive_loss_function code (no normalized_squared_velocity loss)"; exit 1; }
 for f in configs/TLab/finetune_motion_body_exp0_july_only.conf configs/datasets/TLab/tlab_body_exp0_july_only.conf; do
-    [ -f "$f" ] || { echo "ERROR: missing $f. Unzip oct_experiments.zip into the repo first."; exit 1; }
+    [ -f "$f" ] || { echo "ERROR: missing $f. Copy the AI-IO-TLab files into the repo first (see docs/VANDA_AIIO_GUIDE.md)."; exit 1; }
 done
 
 echo "== 2. lab data"

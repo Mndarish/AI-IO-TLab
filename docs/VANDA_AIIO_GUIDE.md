@@ -6,15 +6,14 @@ learning rates and flight lists, and evaluates on the held-out `eval` flights. A
 
 
 ## 0. One-time install (login node)
+`~/Air-IO` must be a clone of `souvik0306/Air-IO` on branch `adaptive_loss_function` (see `Vanda_Oct_Experiments.md` §1).
 ```bash
-# laptop
-scp aiio_vanda.zip <user>@vanda.nus.edu.sg:~/Air-IO/
-# Vanda
-cd ~/Air-IO
-git branch --show-current          # adaptive_loss_function (same code as your AirIO runs)
-unzip -o aiio_vanda.zip && chmod +x *.sh
+git clone https://github.com/Mndarish/AI-IO-TLab.git ~/AI-IO-TLab
+cd ~/Air-IO && git checkout f1b4902     # souvik/adaptive_loss_function, commit used for all runs
+rsync -a --exclude .git --exclude colab --exclude docs --exclude README.md ~/AI-IO-TLab/ ./
+chmod +x *.sh tools/*.sh
 ```
-`oct_experiments.zip` must already be unpacked in the repo (the AI-IO configs are generated from its configs).
+This copies both the AirIO experiment configs and the AI-IO files (the AI-IO configs are generated from the AirIO ones).
 
 ## 1. Weights & Biases (once)
 ```bash

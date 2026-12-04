@@ -20,7 +20,7 @@ ssh <user>@vanda.nus.edu.sg
 The adaptive loss lives on Souvik's branch `adaptive_loss_function`, so make sure `~/Air-IO` is on that code.
 ```bash
 # first time only
-git clone https://github.com/<your-account>/Air-IO.git ~/Air-IO      # or use your existing clone
+git clone https://github.com/souvik0306/Air-IO.git ~/Air-IO      # or use your existing clone
 cd ~/Air-IO
 git remote add souvik https://github.com/souvik0306/Air-IO.git
 git fetch souvik
@@ -28,11 +28,12 @@ git checkout -b adaptive_loss_function souvik/adaptive_loss_function   # skip if
 git log --oneline | head -3        # top commit should be "Gain Loss to fix the issue of under-prediction in low speed"
 grep -n "^    loss:" configs/TLab/finetune_motion_body.conf             # should say normalized_squared_velocity
 ```
-Then copy the files from this zip into the repo root (from your laptop):
+Then copy this repo's files on top (pinned to the commit used for all runs):
 ```bash
-scp oct_experiments.zip <user>@vanda.nus.edu.sg:~/Air-IO/
-# on Vanda:
-cd ~/Air-IO && unzip -o oct_experiments.zip && chmod +x setup_october_data.sh submit_experiments.sh
+git clone https://github.com/Mndarish/AI-IO-TLab.git ~/AI-IO-TLab
+cd ~/Air-IO && git checkout f1b4902     # souvik/adaptive_loss_function, commit used for all runs
+rsync -a --exclude .git --exclude colab --exclude docs --exclude README.md ~/AI-IO-TLab/ ./
+chmod +x *.sh tools/*.sh
 ```
 
 ## 2. Data and checkpoint (one-time)
